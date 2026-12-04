@@ -455,7 +455,7 @@ if (badge) {
 // ---- Text order form ----
 // CHANGE THE PHONE NUMBER HERE LATER (digits only, with country code, e.g. +14033344500)
 const ORDER_PHONE = '+17164741447';
-const INSTAGRAM_DM = 'https://ig.me/m/cakravings_';
+const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
 
 (function initTextOrder() {
   const form = document.getElementById('textOrderForm');
