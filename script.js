@@ -476,7 +476,7 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
   const origFl = Array.from(flavour.options).map(o => o.value || o.textContent);
   const origPpl = Array.from(people.options).map(o => o.value || o.textContent);
   const origMsgPh = message.placeholder;
-  const CAKE_FLAVOURS = ['Chocolate', 'Chocolate Truffle Cake', 'Strawberry', 'Vanilla', 'Mixed Fruits', 'Pineapple', 'Mixed Berries', 'Coffee'];
+  const CAKE_FLAVOURS = ['Chocolate', 'Chocolate Truffle Cake', 'Strawberry', 'Vanilla', 'Mixed Fruits', 'Pineapple', 'Mixed Berries', 'Coffee', 'Cookies and Cream'];
   const MODES = {
     cake: { title: 'Place Your Order', sub: 'Pick your flavour and size, tell us the details, and send it to us by text or Instagram.', fl: 'Flavour', flPh: 'Choose a flavour', flOpts: null, ppl: 'How many people?', pplPh: 'Choose size', pplOpts: null, flKey: 'Flavour', pplKey: 'For', need: 'a flavour and how many people', note: '' },
     cupcake: { title: 'Order Cupcakes', sub: 'Pick your quantity and flavour, tell us the details, and send it to us by text or Instagram.', fl: 'Flavour', flPh: 'Choose a flavour', flOpts: CAKE_FLAVOURS, ppl: 'How many cupcakes?', pplPh: 'Choose quantity', pplOpts: ['6 cupcakes', '12 cupcakes', '24 cupcakes', 'Custom (more than 24)'], flKey: 'Cupcake flavour', pplKey: 'Quantity', need: 'a flavour and quantity', note: 'Minimum order is 6 cupcakes, in any flavour. For more than 24, choose Custom and tell us the quantity in your message.', msgPh: 'Custom quantity, special requests, design ideas, allergies, anything else you would like us to know' },
@@ -626,7 +626,10 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
       l: ['Soft vanilla sponge, three layers', 'Strawberries, blueberries and blackberries in the layers', 'Light whipped cream', 'Fresh berries on top'] },
     'coffee': { t: 'Coffee Cake', img: 'Layered_coffee_cake_creating_6ee86f4b_4K.jpg',
       d: 'Moist chocolate sponge with a velvety coffee cream for a smooth, rich mocha flavour.',
-      l: ['Moist chocolate sponge, three layers', 'Smooth coffee cream between the layers', 'Dusted with cocoa on top'] }
+      l: ['Moist chocolate sponge, three layers', 'Smooth coffee cream between the layers', 'Dusted with cocoa on top'] },
+    'cookies and cream': { t: 'Cookies and Cream Cake', img: 'cake_cookies_and_cream_layers.jpg',
+      d: 'Moist dark chocolate sponge paired with velvety whipped cream loaded with crushed chocolate sandwich cookies.',
+      l: ['Moist dark chocolate sponge, three layers', 'Fluffy cookies and cream frosting with crushed cookie pieces', 'Rich chocolate ganache finish topped with sandwich cookies'] }
   };
 
   function norm(s) { return (s || '').toLowerCase().replace(/[^a-z ]/g, '').trim(); }
@@ -691,6 +694,7 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
     const P = {
       'vanilla': { label: 'Base Price', price: '$40', meta: '1 lb · Serves 2–4 people', note: 'Customised cakes vary according to size, flavour, and design.' },
       'chocolate': { label: 'Base Price', price: '$50', meta: '1 lb · Serves 2–4 people', note: 'Customised cakes vary according to size, flavour, and design.' },
+      'cookies and cream': { label: 'Base Price', price: '$50', meta: '1 lb · Serves 2–4 people', note: 'Customised cakes vary according to size, flavour, and design.' },
       'coffee': { label: 'Base Price', price: '$50', meta: '1 lb · Serves 2–4 people', note: 'Customised cakes vary according to size, flavour, and design.' },
       'pineapple': { label: 'Base Price', price: '$45', meta: '1.5 lbs · Serves 2–4 people', note: 'Customised cakes vary according to size, flavour, and design.' },
       'mixed fruits': { label: 'Base Price', price: '$45', meta: '1.5 lbs · Serves 2–4 people', note: 'Customised cakes vary according to size, flavour, and design.' },
