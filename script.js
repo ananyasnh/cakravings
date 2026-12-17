@@ -481,6 +481,7 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
     cake: { title: 'Place Your Order', sub: 'Pick your flavour and size, tell us the details, and send it to us by text or Instagram.', fl: 'Flavour', flPh: 'Choose a flavour', flOpts: null, ppl: 'How many people?', pplPh: 'Choose size', pplOpts: null, flKey: 'Flavour', pplKey: 'For', need: 'a flavour and how many people', note: '' },
     cupcake: { title: 'Order Cupcakes', sub: 'Pick your quantity and flavour, tell us the details, and send it to us by text or Instagram.', fl: 'Flavour', flPh: 'Choose a flavour', flOpts: CAKE_FLAVOURS, ppl: 'How many cupcakes?', pplPh: 'Choose quantity', pplOpts: ['6 cupcakes', '12 cupcakes', '24 cupcakes', 'Custom (more than 24)'], flKey: 'Cupcake flavour', pplKey: 'Quantity', need: 'a flavour and quantity', note: 'Minimum order is 6 cupcakes, in any flavour. For more than 24, choose Custom and tell us the quantity in your message.', msgPh: 'Custom quantity, special requests, design ideas, allergies, anything else you would like us to know' },
     brownie: { title: 'Order Brownies', sub: 'Pick pre-cut or whole and your topping, tell us the details, and send it to us by text or Instagram.', fl: 'Pre-cut or whole', flPh: 'Choose one', flOpts: ['Pre-cut pieces', 'Whole'], ppl: 'Topping', pplPh: 'Choose a topping', pplOpts: ['No topping', 'Chocolate ganache', 'White chocolate ganache', 'Nutella', 'Biscoff spread'], flKey: 'Brownies', pplKey: 'Topping', need: 'pre-cut or whole and a topping', note: '', msgPh: 'Quantity, special requests, allergies, anything else you would like us to know' },
+    cakecup: { title: 'Order Cake Cups', sub: 'Pick your flavour and quantity, tell us the details, and send it to us by text or Instagram.', fl: 'Cake cup flavour', flPh: 'Choose a flavour', flOpts: CAKE_FLAVOURS.concat(['Assorted (specify in message)']), ppl: 'How many cups?', pplPh: 'Choose quantity', pplOpts: ['6 cups ($42)', '12 cups ($84)', '18 cups ($126)', '24 cups ($168)', 'Custom (6+ cups, tell us in message)'], flKey: 'Cake cup flavour', pplKey: 'Quantity', need: 'a cake cup flavour and quantity', note: 'Minimum order is 6 cups ($7 each), in any flavour from our cake menu.', msgPh: 'Custom quantity, assorted flavours, special requests, allergies, anything else you would like us to know' },
     cookie: { title: 'Order Levain Style Cookies', sub: 'Pick your flavour and pack quantity, tell us the details, and send it to us by text or Instagram.', fl: 'Cookie flavour', flPh: 'Choose a flavour', flOpts: ['Chocolate Chip', 'Double Chocolate', 'Red Velvet', 'Biscoff Cookies', 'Nutella Cookies'], ppl: 'How many packs?', pplPh: 'Choose quantity', pplOpts: ['1 pack (6 cookies)', '2 packs (12 cookies)', '3 packs (18 cookies)', '4 packs (24 cookies)', 'Custom (tell us in message)'], flKey: 'Cookie flavour', pplKey: 'Quantity', need: 'a cookie flavour and quantity', note: 'Minimum order is 1 pack of 6 cookies. $30/pack for Chocolate Chip & Double Chocolate; $35/pack for Red Velvet, Biscoff & Nutella.', msgPh: 'Custom quantity, special requests, allergies, anything else you would like us to know' },
     chocolate: { title: 'Order Chocolates', sub: 'Pick your category and chocolate type, tell us the details, and send it to us by text or Instagram.', fl: 'Category', flPh: 'Choose a category', flOpts: ['Regular', 'Almond & Raisins', 'Dried Fruits & Cranberries', 'Gourmet Chocolate Sticks', 'Assorted'], ppl: 'Chocolate type', pplPh: 'Choose a type', pplOpts: ['Milk', 'Semi-Sweet', 'White', 'Assorted'], flKey: 'Chocolate category', pplKey: 'Chocolate type', need: 'a category and chocolate type', note: '', msgPh: 'Quantity, special requests, gifting details, allergies, anything else you would like us to know' }
   };
@@ -514,6 +515,7 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
     else if (flavour.value === 'Chocolates') window.setOrderMode('chocolate');
     else if (flavour.value === 'Chocolate Fudge Brownies') window.setOrderMode('brownie');
     else if (flavour.value === 'Levain Style Cookies') window.setOrderMode('cookie');
+    else if (flavour.value === 'Cake Cups') window.setOrderMode('cakecup');
   });
 
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -531,7 +533,7 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
 
   function buildMessage() {
     const lines = ['Hi Cakravings! I would like to place an order.'];
-    if (curMode !== 'cake') lines.push('Order type: ' + ({ cupcake: 'Cupcakes', chocolate: 'Chocolates', brownie: 'Brownies', cookie: 'Levain Style Cookies' }[curMode]));
+    if (curMode !== 'cake') lines.push('Order type: ' + ({ cupcake: 'Cupcakes', chocolate: 'Chocolates', brownie: 'Brownies', cookie: 'Levain Style Cookies', cakecup: 'Cake Cups' }[curMode]));
     if (flavour.value) lines.push(MODES[curMode].flKey + ': ' + flavour.value);
     if (people.value) lines.push(MODES[curMode].pplKey + ': ' + people.value);
     const method = form.querySelector('input[name="toMethod"]:checked');
@@ -715,7 +717,8 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
       chocbasic: { label: 'Basic Pricing', tiers: [['12 pieces', '$20'], ['24 pieces', '$40']], note: EXTRA },
       chocsticks: { label: 'Basic Pricing', tiers: [['8 sticks', '$25'], ['16 sticks', '$50']], note: EXTRA },
       cookie30: { label: 'Pack of 6', price: '$30', meta: '6 cookies \u00b7 Minimum order', note: 'Thick Levain-style cookies baked fresh to order. Sold in packs of 6.' },
-      cookie35: { label: 'Pack of 6', price: '$35', meta: '6 cookies \u00b7 Minimum order', note: 'Thick Levain-style cookies baked fresh to order. Sold in packs of 6.' }
+      cookie35: { label: 'Pack of 6', price: '$35', meta: '6 cookies \u00b7 Minimum order', note: 'Thick Levain-style cookies baked fresh to order. Sold in packs of 6.' },
+      cakecup: { label: 'Price', price: '$7', meta: 'Each \u00b7 Minimum order 6 cups', note: 'Layered cake in cups, available in any flavour from our cake menu.' }
     };
     fmTitle.textContent = data.t;
     const pBox = document.getElementById('fmPriceBox');
