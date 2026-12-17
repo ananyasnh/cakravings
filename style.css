@@ -2342,6 +2342,7 @@ iframe[src*="app.netlify.com"] {
 }
 .pack-cta[hidden] { display: none; }
 .pack-img img[src="IMG_1075.HEIC_28d5cb5a_8K.jpg"], .fm-pic[src="IMG_1075.HEIC_28d5cb5a_8K.jpg"] { object-position: 50% 58%; }
+.pack-img img[src="IMG_1331.jpg"], .fm-pic[src="IMG_1331.jpg"] { object-position: 50% 56%; }
 .pack-cta {
   display: inline-block;
   background: var(--accent-dark);
