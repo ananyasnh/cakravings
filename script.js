@@ -631,7 +631,10 @@ const INSTAGRAM_DM = 'https://ig.me/m/cakravings';
       l: ['Moist chocolate sponge, three layers', 'Smooth coffee cream between the layers', 'Dusted with cocoa on top'] },
     'cookies and cream': { t: 'Cookies and Cream Cake', img: 'cake_cookies_and_cream_layers.jpg',
       d: 'Moist dark chocolate sponge paired with velvety whipped cream loaded with crushed chocolate sandwich cookies.',
-      l: ['Moist dark chocolate sponge, three layers', 'Fluffy cookies and cream frosting with crushed cookie pieces', 'Rich chocolate ganache finish topped with sandwich cookies'] }
+      l: ['Moist dark chocolate sponge, three layers', 'Fluffy cookies and cream frosting with crushed cookie pieces', 'Rich chocolate ganache finish topped with sandwich cookies'] },
+    'cakecup': { t: 'Cake Cups', img: 'IMG_1075.HEIC_28d5cb5a_8K.jpg',
+      d: 'Layered cake in individual clear dessert cups with whipped cream icing, available in all cake flavours.',
+      l: ['Moist layered cake sponge', 'Light whipped cream icing only', 'Available in all 9 cake flavours', 'Minimum order of 6 cups ($7 each)'] }
   };
 
   function norm(s) { return (s || '').toLowerCase().replace(/[^a-z ]/g, '').trim(); }
